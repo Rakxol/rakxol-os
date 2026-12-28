@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Instalar Rakxol Arch Linux
+Comment=Instalador del sistema (Calamares)
+Exec=/usr/local/bin/rakxol-install
+Icon=calamares
+Terminal=false
+Categories=System;

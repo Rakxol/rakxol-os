@@ -1,0 +1,12 @@
+[Unit]
+Description=Aplica skel y locale es_MX para liveuser
+ConditionPathIsDirectory=/run/archiso
+After=systemd-sysusers.service systemd-tmpfiles-setup.service
+Before=display-manager.service sddm.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/rakxol-live-skel
+
+[Install]
+WantedBy=multi-user.target

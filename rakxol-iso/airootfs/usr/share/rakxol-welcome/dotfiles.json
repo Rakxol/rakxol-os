@@ -1,0 +1,540 @@
+[
+  {
+    "id": "caelestia-kde",
+    "name": "Caelestia KDE",
+    "author": "caelestia-kde (ladybug-me, 0xSolanaceae)",
+    "credits_extra": "Port de caelestia-dots/shell (@soramanew)",
+    "repo_url": "https://github.com/caelestia-kde/caelestia",
+    "official_site": null,
+    "compositors": [
+      "KDE Plasma 6"
+    ],
+    "protocol": "Wayland",
+    "license": "GPL-3.0-or-later",
+    "install_method": "git_setup",
+    "official_cmd": "git clone https://github.com/caelestia-kde/caelestia.git && cd caelestia && SKIP_SYSTEM_UPDATE=true INSTALL_SDDM=false bash scripts/setup.sh",
+    "env_flags": {
+      "SKIP_SYSTEM_UPDATE": "true",
+      "INSTALL_SDDM": "false",
+      "SDDM_THEME_VARIANT": "full"
+    },
+    "requires_running_session": false,
+    "modifies_dm_or_hooks": [
+      "sddm_optional",
+      "system_tweaks",
+      "autostart"
+    ],
+    "builtin_rollback_or_uninstall": false,
+    "nvidia_note": "No documentado en README; requiere KDE Plasma 6 Wayland y Qt 6.9+.",
+    "recommendation": "Port de Caelestia sobre KDE Plasma 6 Wayland manteniendo KWin y las apps de Plasma.",
+    "warnings": [
+      "Solo soporta Wayland (X11 no soportado).",
+      "Requiere KDE Plasma 6, systemd y Qt 6.9 o superior.",
+      "Si se actualiza KWin o Qt en caliente, el instalador exige reiniciar sesión antes de continuar.",
+      "El script oficial soporta INSTALL_SDDM=false para no sobrescribir tu tema de SDDM."
+    ],
+    "install_script": "scripts/install-dotfile.sh install caelestia-kde",
+    "verified": true,
+    "preview_accent": "#89dceb",
+    "preview_url": "https://raw.githubusercontent.com/caelestia-kde/caelestia/main/assets/screenshots/desktop.webp",
+    "preview_gallery": [
+      {
+        "url": "https://raw.githubusercontent.com/caelestia-kde/caelestia/main/assets/screenshots/desktop.webp",
+        "label": "Escritorio (cabin)"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/caelestia-kde/caelestia/main/assets/screenshots/desktop-mountain.webp",
+        "label": "Escritorio (mountain)"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/caelestia-kde/caelestia/main/assets/screenshots/desktop-sunset.webp",
+        "label": "Dashboard clima (sunset)"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/caelestia-kde/caelestia/main/assets/screenshots/lock-screen.webp",
+        "label": "Pantalla de bloqueo"
+      }
+    ],
+    "preview_note": "Rama estable 'main' confirmada en el README oficial.",
+    "user_level": "Principiante",
+    "difficulty": "Baja",
+    "setup_note": "Mantiene KDE Plasma 6 y sus apps; ideal si vienes de Windows o quieres algo visual sin aprender un tiling WM."
+  },
+  {
+    "id": "end-4",
+    "name": "end-4 (illogical-impulse)",
+    "author": "end-4",
+    "credits_extra": null,
+    "repo_url": "https://github.com/end-4/dots-hyprland",
+    "official_site": "https://ii.clsty.link",
+    "compositors": [
+      "Hyprland"
+    ],
+    "protocol": "Wayland",
+    "license": "GPL-3.0",
+    "install_method": "git_setup",
+    "official_cmd": "git clone https://github.com/end-4/dots-hyprland.git && cd dots-hyprland && ./setup install",
+    "env_flags": {},
+    "requires_running_session": false,
+    "modifies_dm_or_hooks": [],
+    "builtin_rollback_or_uninstall": true,
+    "nvidia_note": "No documentado en la ayuda de ./setup; revisar docs en ii.clsty.link.",
+    "recommendation": "Uno de los rices de Hyprland más completos; incluye ./setup uninstall y pasos separados (install-deps, install-setups, install-files).",
+    "warnings": [
+      "No ejecutar con sudo ni como root (prevent_sudo_or_root).",
+      "El antiguo ./install.sh fue reemplazado por ./setup install."
+    ],
+    "install_script": "scripts/install-dotfile.sh install end-4",
+    "verified": true,
+    "preview_accent": "#a6e3a1",
+    "preview_url": null,
+    "preview_gallery": [],
+    "preview_note": "Sin README en la raíz durante la auditoría: coloca una captura en web/previews/end-4.png o añade la URL oficial desde ii.clsty.link.",
+    "user_level": "Intermedio",
+    "difficulty": "Media",
+    "setup_note": "Instalador ordenado con ./setup uninstall, pero Hyprland y sus atajos tienen curva de aprendizaje."
+  },
+  {
+    "id": "serpantinum",
+    "name": "Serpantinum",
+    "author": "ilyamiro (Illia Miroshnichenko)",
+    "credits_extra": "Usa serpantinum-audio y serpantinum-gamma",
+    "repo_url": "https://github.com/ilyamiro/serpantinum",
+    "official_site": "https://serpantinum.dev",
+    "compositors": [
+      "Hyprland",
+      "Niri",
+      "Sway",
+      "Mango",
+      "Umbriel"
+    ],
+    "protocol": "Wayland",
+    "license": "AGPL-3.0-or-later",
+    "install_method": "remote_script",
+    "official_cmd": "curl -fsSL https://install.serpantinum.dev | bash",
+    "env_flags": {},
+    "requires_running_session": false,
+    "modifies_dm_or_hooks": [],
+    "builtin_rollback_or_uninstall": true,
+    "nvidia_note": "No documentado en README; evitar Sway con driver propietario NVIDIA.",
+    "recommendation": "Shell Wayland multi-compositor con motor PipeWire propio, filtro gamma y rollback en actualizaciones.",
+    "warnings": [
+      "Licencia AGPL-3.0-or-later.",
+      "Es un shell (no dotfiles completos): monitores, atajos y autostart quedan a cargo del usuario.",
+      "En Arch instala Umbriel desde AUR si se elige."
+    ],
+    "install_script": "scripts/install-dotfile.sh install serpantinum",
+    "verified": true,
+    "preview_accent": "#74c7ec",
+    "preview_url": "https://raw.githubusercontent.com/ilyamiro/serpantinum/master/docs/assets/previews/preview_1.png",
+    "preview_gallery": [
+      {
+        "url": "https://raw.githubusercontent.com/ilyamiro/serpantinum/master/docs/assets/previews/preview_1.png",
+        "label": "Vista previa 1"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ilyamiro/serpantinum/master/docs/assets/previews/preview_2.png",
+        "label": "Vista previa 2"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ilyamiro/serpantinum/master/docs/assets/previews/preview_3.png",
+        "label": "Vista previa 3"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ilyamiro/serpantinum/master/docs/assets/previews/preview_4.png",
+        "label": "Vista previa 4"
+      }
+    ],
+    "preview_note": "Rama 'master' confirmada en el README oficial.",
+    "user_level": "Intermedio / Avanzado",
+    "difficulty": "Media-Alta",
+    "setup_note": "Es solo el shell: tú configuras monitores, atajos y autostart en el archivo del compositor."
+  },
+  {
+    "id": "jakoolit",
+    "name": "KooL's Hyprland-Dots (LinuxBeginnings)",
+    "author": "LinuxBeginnings (Dwilliams)",
+    "credits_extra": "Creado originalmente por JaKooLit (repo archivado en marzo de 2026)",
+    "repo_url": "https://github.com/LinuxBeginnings/Hyprland-Dots",
+    "legacy_repo_url": "https://github.com/JaKooLit/Hyprland-Dots",
+    "official_site": "https://github.com/LinuxBeginnings",
+    "compositors": [
+      "Hyprland"
+    ],
+    "protocol": "Wayland",
+    "license": "GPL-3.0",
+    "clone_size_approx": "~117 MiB",
+    "install_method": "git_copy_plus_distro_script",
+    "official_cmd": "git clone --depth=1 https://github.com/LinuxBeginnings/Hyprland-Dots.git && cd Hyprland-Dots && ./copy.sh",
+    "env_flags": {},
+    "requires_running_session": false,
+    "modifies_dm_or_hooks": [],
+    "builtin_rollback_or_uninstall": false,
+    "nvidia_note": "En el repo original se recomendaba ajustar ~/.config/hypr/UserConfigs/ENVariables.conf.",
+    "recommendation": "Colección madura de configs para Hyprland mantenida ahora por LinuxBeginnings; requiere instalar paquetes base aparte.",
+    "warnings": [
+      "Confirmados copy.sh, Distro-Hyprland.sh y LICENSE.md en LinuxBeginnings/Hyprland-Dots (~117 MiB al clonar); falta revisar internamente a qué repo apunta Distro-Hyprland.sh.",
+      "No instala paquetes; solo copia configuraciones.",
+      "No usar sh <(curl ...) desde fish shell.",
+      "Configurado por defecto para 2K (1440p) sin escalado."
+    ],
+    "install_script": "scripts/install-dotfile.sh install jakoolit",
+    "verified": true,
+    "preview_accent": "#cba6f7",
+    "preview_url": "https://github.com/user-attachments/assets/bc18bd4d-944b-4d5f-a119-7578fa38f9b4",
+    "preview_gallery": [
+      {
+        "url": "https://github.com/user-attachments/assets/bc18bd4d-944b-4d5f-a119-7578fa38f9b4",
+        "label": "Encabezado oficial README"
+      }
+    ],
+    "preview_note": "Encabezado del README original (las capturas de escritorio se alojan aparte en JaKooLit/screenshots). Puedes sustituirlo con web/previews/jakoolit.png.",
+    "user_level": "Avanzado",
+    "difficulty": "Alta",
+    "setup_note": "Solo copia configuraciones sin instalar paquetes; exige resolver dependencias, monitores y variables NVIDIA a mano."
+  },
+  {
+    "id": "dux-shell",
+    "name": "Dux Modular Shell (DMS)",
+    "author": "duxlabs-dev (Avenge Media LLC)",
+    "credits_extra": "Quickshell + Go (dux-qt-runtime, dgop, dsearch)",
+    "repo_url": "https://github.com/duxlabs-dev/dux-shell",
+    "official_site": "https://duxlabs.dev",
+    "compositors": [
+      "niri",
+      "Hyprland",
+      "Sway",
+      "MangoWC",
+      "labwc",
+      "Scroll",
+      "Miracle WM"
+    ],
+    "protocol": "Wayland",
+    "license": "MIT",
+    "install_method": "arch_extra_pkg",
+    "official_cmd": "sudo pacman -S --needed dux-shell",
+    "env_flags": {},
+    "requires_running_session": false,
+    "modifies_dm_or_hooks": [],
+    "builtin_rollback_or_uninstall": false,
+    "nvidia_note": "No documentado en README; evitar Sway con driver propietario NVIDIA.",
+    "recommendation": "La integración más limpia: licencia MIT, paquete directo en repo extra de Arch y soporte multi-compositor.",
+    "warnings": [
+      "Alternativa oficial: curl -fsSL https://install.duxlabs.dev | sh (o AUR: dux-shell-git)."
+    ],
+    "install_script": "scripts/install-dotfile.sh install dux-shell",
+    "verified": true,
+    "preview_accent": "#6aa9ff",
+    "preview_url": "https://github.com/user-attachments/assets/203a9678-c3b7-4720-bb97-853a511ac5c8",
+    "preview_gallery": [
+      {
+        "url": "https://github.com/user-attachments/assets/203a9678-c3b7-4720-bb97-853a511ac5c8",
+        "label": "Escritorio"
+      },
+      {
+        "url": "https://github.com/user-attachments/assets/a937cf35-a43b-4558-8c39-5694ff5fcac4",
+        "label": "Dashboard"
+      },
+      {
+        "url": "https://github.com/user-attachments/assets/2da00ea1-8921-4473-a2a9-44a44535a822",
+        "label": "Lanzador"
+      },
+      {
+        "url": "https://github.com/user-attachments/assets/732c30de-5f4a-4a2b-a995-c8ab656cecd5",
+        "label": "Centro de control"
+      }
+    ],
+    "preview_note": "Capturas tomadas directamente de los adjuntos oficiales del README.",
+    "user_level": "Principiante / Intermedio",
+    "difficulty": "Baja",
+    "setup_note": "Instalación limpia desde repo extra de Arch; si eliges Hyprland o Niri solo necesitas aprender atajos básicos."
+  },
+  {
+    "id": "ml4w-lightcrimson",
+    "name": "ML4W LightCrimson",
+    "author": "yurihikari",
+    "credits_extra": "Construido sobre ML4W (mylinuxforwork/dotfiles) y Quickshell",
+    "repo_url": "https://github.com/yurihikari/ml4w-lightcrimson-dotfiles",
+    "official_site": null,
+    "compositors": [
+      "Hyprland"
+    ],
+    "protocol": "Wayland",
+    "license": "GPL-3.0",
+    "install_method": "git_bash_installer",
+    "official_cmd": "git clone https://github.com/yurihikari/ml4w-lightcrimson-dotfiles.git && cd ml4w-lightcrimson-dotfiles && bash install.sh",
+    "env_flags": {},
+    "requires_running_session": false,
+    "modifies_dm_or_hooks": [
+      "masks_swaync"
+    ],
+    "builtin_rollback_or_uninstall": true,
+    "nvidia_note": "Opcional nvidia-utils para mostrar estadísticas de GPU NVIDIA en Settings.",
+    "recommendation": "Shell Quickshell sobre ML4W con fondos en video por escritorio y 3 temas via dotswitch (LightCrimson, BA Inspired, HyperBA).",
+    "warnings": [
+      "Ejecuta antes el instalador oficial de ML4W y enmascara el servicio de SwayNC.",
+      "mpvpaper requiere AUR en Arch puro (paru o yay)."
+    ],
+    "install_script": "scripts/install-dotfile.sh install ml4w-lightcrimson",
+    "verified": true,
+    "preview_accent": "#e05263",
+    "preview_url": "https://raw.githubusercontent.com/yurihikari/ml4w-lightcrimson-dotfiles/main/screenshots/lightcrimson/dark.webp",
+    "preview_gallery": [
+      {
+        "url": "https://raw.githubusercontent.com/yurihikari/ml4w-lightcrimson-dotfiles/main/screenshots/lightcrimson/dark.webp",
+        "label": "LightCrimson Dark"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/yurihikari/ml4w-lightcrimson-dotfiles/main/screenshots/lightcrimson/light.webp",
+        "label": "LightCrimson Light"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/yurihikari/ml4w-lightcrimson-dotfiles/main/screenshots/lightcrimson/dashboard.webp",
+        "label": "Dashboard"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/yurihikari/ml4w-lightcrimson-dotfiles/main/screenshots/lightcrimson/dock.webp",
+        "label": "Dock y lanzador"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/yurihikari/ml4w-lightcrimson-dotfiles/main/screenshots/lightcrimson/wallpapers.webp",
+        "label": "Selector de fondos"
+      }
+    ],
+    "preview_note": "Rama 'main' confirmada en el README oficial.",
+    "user_level": "Intermedio",
+    "difficulty": "Media",
+    "setup_note": "Combina ML4W + Quickshell + mpvpaper desde AUR; requiere resolver dependencias de AUR si usas Arch puro."
+  },
+  {
+    "id": "inir",
+    "name": "iNiR",
+    "author": "snowarch",
+    "credits_extra": "Inspirado en end-4/dots-hyprland; usa qs-rs, inir-hub, inir-accel, inir-cli, inir-files",
+    "repo_url": "https://github.com/snowarch/iNiR",
+    "official_site": "https://inir.space",
+    "compositors": [
+      "Niri",
+      "Umbriel",
+      "Hyprland (experimental)",
+      "Jay (experimental)"
+    ],
+    "protocol": "Wayland",
+    "license": "GPL-3.0 (+ NOTICE)",
+    "install_method": "git_setup",
+    "official_cmd": "git clone https://github.com/snowarch/inir.git && cd inir && ./setup install",
+    "env_flags": {},
+    "requires_running_session": false,
+    "modifies_dm_or_hooks": [],
+    "builtin_rollback_or_uninstall": true,
+    "nvidia_note": "No documentado en README.",
+    "recommendation": "5 familias intercambiables en vivo (Material, Waffle, iRiS, NiHiL, ANSi) sobre Niri/Umbriel con rollback automático en inir update.",
+    "warnings": [
+      "El instalador es interactivo y muestra el plan antes de aplicar cambios.",
+      "Incluir atribución de NOTICE además de GPL-3.0."
+    ],
+    "install_script": "scripts/install-dotfile.sh install inir",
+    "verified": true,
+    "preview_accent": "#f5c2e7",
+    "preview_url": "https://raw.githubusercontent.com/snowarch/iNiR/main/docs/images/readme/desktops.webp",
+    "preview_gallery": [
+      {
+        "url": "https://raw.githubusercontent.com/snowarch/iNiR/main/docs/images/readme/desktops.webp",
+        "label": "Familias (resumen)"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/snowarch/iNiR/main/docs/shots/readme-material.webp",
+        "label": "Material"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/snowarch/iNiR/main/docs/shots/readme-waffle.webp",
+        "label": "Waffle"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/snowarch/iNiR/main/docs/shots/readme-iris.webp",
+        "label": "iRiS"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/snowarch/iNiR/main/docs/shots/readme-nihil.webp",
+        "label": "NiHiL"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/snowarch/iNiR/main/docs/shots/readme-ansi.webp",
+        "label": "ANSi"
+      }
+    ],
+    "preview_note": "Rama 'main' asumida (no figuró literal en el README local); si no carga, coloca tu captura en web/previews/inir.webp.",
+    "user_level": "Intermedio",
+    "difficulty": "Media",
+    "setup_note": "Instalador guiado con rollback; pensado para quien ya se siente cómodo usando Niri o Umbriel."
+  },
+  {
+    "id": "gh0stzk",
+    "name": "gh0stzk dotfiles",
+    "author": "gh0stzk",
+    "credits_extra": null,
+    "repo_url": "https://github.com/gh0stzk/dotfiles",
+    "official_site": "https://github.com/gh0stzk/dotfiles/wiki",
+    "compositors": [
+      "BSPWM"
+    ],
+    "protocol": "X11",
+    "license": "GPL-3.0",
+    "install_method": "remote_script",
+    "official_cmd": "curl -LO http://gh0stzk.github.io/dotfiles/RiceInstaller && chmod +x RiceInstaller && ./RiceInstaller",
+    "env_flags": {},
+    "requires_running_session": false,
+    "modifies_dm_or_hooks": [],
+    "builtin_rollback_or_uninstall": false,
+    "nvidia_note": "Soporte X11; en VMs cambiar backend de Picom de glx a xrender.",
+    "recommendation": "Respaldo X11 ultraligero (<600 MB RAM) con 18 temas intercambiables y ZSH nativo optimizado.",
+    "warnings": [
+      "Diseñado para 1600x900 @ 96 DPI en 1 monitor (autodetecta hasta 4).",
+      "Requiere systemd, NetworkManager y un display manager (lightdm recomendado).",
+      "El enlace del instalador en el README usa http:// (sin TLS); revisa el script antes de ejecutarlo."
+    ],
+    "install_script": "scripts/install-dotfile.sh install gh0stzk",
+    "verified": true,
+    "preview_accent": "#94e2d5",
+    "preview_url": "https://github.com/gh0stzk/dotfiles/assets/67278339/6e4959b7-6d07-42c6-8ede-2f3c16094ad2",
+    "preview_gallery": [
+      {
+        "url": "https://github.com/gh0stzk/dotfiles/assets/67278339/6e4959b7-6d07-42c6-8ede-2f3c16094ad2",
+        "label": "Tema Jan Rice"
+      },
+      {
+        "url": "https://github.com/gh0stzk/dotfiles/assets/67278339/ff65caa8-6a15-4873-bf05-edf89ac0985d",
+        "label": "Tema z0mbi3 Rice"
+      },
+      {
+        "url": "https://github.com/user-attachments/assets/dbac8c47-f12c-4242-97d6-38ad1193f76b",
+        "label": "Captura lanzador"
+      },
+      {
+        "url": "https://github.com/user-attachments/assets/94c4d699-890c-47d4-85dc-8e9622f4c679",
+        "label": "Selector de barras BSPWM"
+      }
+    ],
+    "preview_note": "Capturas tomadas directamente de los adjuntos oficiales del README.",
+    "user_level": "Intermedio",
+    "difficulty": "Media",
+    "setup_note": "Listo para usar tras instalar, pero BSPWM se maneja principalmente con teclado y el script requiere revisar una URL sin TLS."
+  },
+  {
+    "id": "cyberarch-shell",
+    "name": "CyberArch-Shell",
+    "author": "ARCANGEL0",
+    "credits_extra": "Construido con AGS v3/Astal, Quickshell, cool-retro-term, Rio, hyprbars",
+    "repo_url": "https://github.com/ARCANGEL0/CyberArch-Shell",
+    "official_site": null,
+    "compositors": [
+      "Hyprland (>= 0.56)"
+    ],
+    "protocol": "Wayland",
+    "license": null,
+    "install_method": "git_bash_installer",
+    "official_cmd": "git clone https://github.com/ARCANGEL0/CyberArch-Shell.git && cd CyberArch-Shell && chmod +x install.sh && ./install.sh",
+    "env_flags": {},
+    "requires_running_session": true,
+    "modifies_dm_or_hooks": [
+      "sddm_prompted",
+      "pacman_hook_prompted"
+    ],
+    "builtin_rollback_or_uninstall": true,
+    "nvidia_note": "No documentado en README.",
+    "recommendation": "Rice temático Cyberpunk 2077 con UI en español, editor de HUD multi-monitor y script uninstall.sh incluido.",
+    "warnings": [
+      "Sin LICENSE en la raíz: no redistribuir archivos dentro de la ISO.",
+      "Exige Hyprland >= 0.56, yay/paru y ejecutarse dentro de una sesión Hyprland activa.",
+      "En el prompt de Display Manager, responder N evita reemplazar tu greeter actual por SDDM (netwatch).",
+      "El hook de pacman (notificación de paquetes/AUR) pregunta y/N antes de instalarse."
+    ],
+    "install_script": "scripts/install-dotfile.sh install cyberarch-shell",
+    "verified": true,
+    "preview_accent": "#ff2d3d",
+    "preview_url": "https://github.com/user-attachments/assets/a80ba225-08e2-40e9-bbaf-3032739a9fef",
+    "preview_gallery": [
+      {
+        "url": "https://github.com/user-attachments/assets/a80ba225-08e2-40e9-bbaf-3032739a9fef",
+        "label": "Escritorio 1080p"
+      },
+      {
+        "url": "https://github.com/user-attachments/assets/85fc85fa-6130-4c14-bb7b-eb20a10da8c6",
+        "label": "Vista adicional"
+      }
+    ],
+    "preview_note": "Solo referencia remota a GitHub (el repo no tiene LICENSE: no empaquetar sus capturas dentro de una ISO redistribuible).",
+    "user_level": "Avanzado",
+    "difficulty": "Alta",
+    "setup_note": "Exige Hyprland >= 0.56 activo, yay/paru y atención a los prompts de Display Manager y hooks de pacman."
+  },
+  {
+    "id": "ryoku",
+    "name": "Ryoku (Amaterasu)",
+    "author": "Ryoku-dev (@neur0map)",
+    "credits_extra": "Basado parcialmente en iNiR (Shape / Shima)",
+    "repo_url": "https://github.com/ryoku-dev/ryoku",
+    "official_site": "https://ryoku.dev",
+    "license": "GPL-3.0",
+    "protocol": "Wayland",
+    "compositors": [
+      "Hyprland",
+      "Niri"
+    ],
+    "recommendation": "Entorno completo (Ryoku 1.0) sobre Hyprland/Niri con launcher unificado, panel lateral, Ryoku Settings, subshells intercambiables, ryoku rollback (10 builds) y ryoku recovery.",
+    "user_level": "Intermedio / Avanzado",
+    "difficulty": "Media-Alta",
+    "setup_note": "No es solo un dotfile: añade el repositorio firmado de Ryoku, reemplaza shells/daemons en conflicto y reescribe tu escritorio en sitio. Conviene probar primero --dry-run.",
+    "nvidia_note": "No documentado en el resumen del README; en Wayland asegúrate de tener nvidia_drm.modeset=1 en Limine.",
+    "preview_accent": "#4fb286",
+    "preview_note": "Rama main confirmada en ryoku-dev/ryoku (docs/media/*.webp).",
+    "warnings": [
+      "El instalador (ryoku-shell-installer/install.sh) reescribe la configuración en sitio y sigue en pruebas en distinto hardware; haz respaldo antes.",
+      "Agrega el repositorio firmado oficial de Ryoku a pacman y te mueve de shells/daemons en conflicto.",
+      "Ejecuta primero con --dry-run para revisar cada cambio antes de aplicar."
+    ],
+    "install": {
+      "mode": "command",
+      "command": "curl -fsSL https://raw.githubusercontent.com/ryoku-dev/ryoku/main/ryoku-shell-installer/install.sh | bash -s -- --dry-run && curl -fsSL https://raw.githubusercontent.com/ryoku-dev/ryoku/main/ryoku-shell-installer/install.sh | bash"
+    },
+    "preview_url": "https://raw.githubusercontent.com/ryoku-dev/ryoku/main/docs/media/desktop.webp",
+    "preview_gallery": [
+      {
+        "url": "https://raw.githubusercontent.com/ryoku-dev/ryoku/main/docs/media/desktop.webp",
+        "label": "Escritorio"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ryoku-dev/ryoku/main/docs/media/launcher.webp",
+        "label": "Launcher unificado"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ryoku-dev/ryoku/main/docs/media/controls.webp",
+        "label": "Controles rápidos"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ryoku-dev/ryoku/main/docs/media/hub-page.webp",
+        "label": "Hub"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ryoku-dev/ryoku/main/docs/media/profile.webp",
+        "label": "Perfil"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ryoku-dev/ryoku/main/docs/media/showroom/aether.webp",
+        "label": "Showroom: Aether"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ryoku-dev/ryoku/main/docs/media/showroom/blue-hour.webp",
+        "label": "Showroom: Blue Hour"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ryoku-dev/ryoku/main/docs/media/showroom/katakana-red.webp",
+        "label": "Showroom: Katakana Red"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/ryoku-dev/ryoku/main/docs/media/showroom/olive-dusk.webp",
+        "label": "Showroom: Olive Dusk"
+      }
+    ]
+  }
+]

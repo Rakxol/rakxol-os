@@ -1,0 +1,11 @@
+[Unit]
+Description=Ajusta ruta de airootfs.sfs para Calamares (bootmnt/copytoram)
+ConditionPathIsDirectory=/run/archiso
+Before=display-manager.service sddm.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/rakxol-fix-unpackfs
+
+[Install]
+WantedBy=multi-user.target

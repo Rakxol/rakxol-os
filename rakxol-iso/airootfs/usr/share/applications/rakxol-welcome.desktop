@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Rakxol te da la bienvenida
+GenericName=Bienvenida de Rakxol Arch Linux
+Comment=Selector de dotfiles, aplicaciones, kernel y respaldos
+Exec=/usr/bin/rakxol-welcome
+Icon=rakxol-welcome
+Terminal=false
+Categories=System;Settings;
+StartupNotify=true
+StartupWMClass=rakxol-welcome

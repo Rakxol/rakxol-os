@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Rakxol Polybar
+Exec=/usr/local/bin/rakxol-xfce-polybar-start
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

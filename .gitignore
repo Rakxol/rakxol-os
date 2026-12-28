@@ -1,0 +1,38 @@
+# Salidas y temporales de archiso / QEMU
+work/
+out/
+vm/
+*.iso
+*.iso.sha*
+*.qcow2
+*.img
+OVMF_VARS.fd
+
+# Compilacion de paquetes y binarios locales (publicar en Releases)
+pkg-*/pkg/
+pkg-*/src/
+*.pkg.tar.zst
+*.pkg.tar.xz
+*.pkg.tar.gz
+*.pkg.tar.zst.sig
+local-repo/*.db
+local-repo/*.db.tar.gz
+local-repo/*.files
+local-repo/*.files.tar.gz
+
+# Temporales de Python / editor
+__pycache__/
+*.py[cod]
+*.bak
+*~
+.DS_Store
+
+# Posibles claves o credenciales
+*.key
+*.pem
+
+# Chroot de compilacion (makechrootpkg)
+chroot/
+
+# Logs de compilacion
+*.log

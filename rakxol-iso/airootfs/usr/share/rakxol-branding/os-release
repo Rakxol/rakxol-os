@@ -1,0 +1,9 @@
+NAME="Rakxol Arch Linux"
+PRETTY_NAME="Rakxol Arch Linux"
+ID=rakxol
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;137;220;235"
+HOME_URL="https://www.youtube.com/@rakxol"
+DOCUMENTATION_URL="https://wiki.archlinux.org/"
+LOGO=rakxol-logo

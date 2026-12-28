@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if ! locale -a 2>/dev/null | grep -qi "^es_mx\.utf"; then
+  locale-gen || true
+fi
+if id liveuser >/dev/null 2>&1; then
+  mkdir -p /home/liveuser
+  if [ ! -f /home/liveuser/.rakxol-skel-done ]; then
+    cp -rn /etc/skel/. /home/liveuser/
+    touch /home/liveuser/.rakxol-skel-done
+    chown -R liveuser:liveuser /home/liveuser
+  fi
+fi

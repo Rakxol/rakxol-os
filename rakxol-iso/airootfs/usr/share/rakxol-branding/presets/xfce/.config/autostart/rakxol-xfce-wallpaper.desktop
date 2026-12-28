@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Rakxol XFCE Wallpaper
+Exec=/usr/local/bin/rakxol-xfce-wallpaper
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

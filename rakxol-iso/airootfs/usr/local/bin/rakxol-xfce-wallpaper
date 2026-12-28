@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+FLAG="$HOME/.config/rakxol-xfce-wallpaper.done"
+IMG="/usr/share/backgrounds/rakxol/wallpaper.jpg"
+[ -f "$FLAG" ] && exit 0
+[ -f "$IMG" ] || exit 0
+command -v xfconf-query >/dev/null 2>&1 || exit 0
+
+apply_mon() {
+  local mon="$1"
+  local base="/backdrop/screen0/monitor${mon}/workspace0"
+  xfconf-query -c xfce4-desktop -p "${base}/last-image" -n -t string -s "$IMG" 2>/dev/null || true
+  xfconf-query -c xfce4-desktop -p "${base}/image-style" -n -t int -s 5 2>/dev/null || true
+  xfconf-query -c xfce4-desktop -p "${base}/image-show" -n -t bool -s true 2>/dev/null || true
+}
+
+get_monitors() {
+  local out=""
+  if command -v xrandr >/dev/null 2>&1; then
+    out="$(xrandr --query 2>/dev/null | awk "/ connected/ {print \$1}" || true)"
+  fi
+  if [ -z "$out" ]; then
+    for st in /sys/class/drm/card*-*/status; do
+      [ -f "$st" ] && [ "$(cat "$st" 2>/dev/null)" = "connected" ] || continue
+      basename "$(dirname "$st")" | sed -E "s/^card[0-9]+-//"
+    done
+  else
+    printf "%s\n" "$out"
+  fi
+}
+
+APPLIED=0
+for _ in $(seq 1 15); do
+  PROPS="$(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep -E "last-image$|image-path$" || true)"
+  if [ -n "$PROPS" ]; then
+    while IFS= read -r prop; do
+      xfconf-query -c xfce4-desktop -p "$prop" -s "$IMG" 2>/dev/null || true
+    done <<< "$PROPS"
+    for sp in $(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep "image-style$" || true); do
+      xfconf-query -c xfce4-desktop -p "$sp" -s 5 2>/dev/null || true
+    done
+    APPLIED=1
+    break
+  fi
+  sleep 1
+done
+
+MONS="$(get_monitors)"
+if [ -n "$MONS" ]; then
+  xfconf-query -c xfce4-desktop -p /backdrop/single-workspace-mode -n -t bool -s true 2>/dev/null || true
+  xfconf-query -c xfce4-desktop -p /backdrop/single-workspace-number -n -t int -s 0 2>/dev/null || true
+  while IFS= read -r mon; do
+    [ -n "$mon" ] && apply_mon "$mon"
+  done <<< "$MONS"
+  APPLIED=1
+fi
+
+if [ "$APPLIED" -eq 1 ]; then
+  xfdesktop --reload 2>/dev/null || true
+  touch "$FLAG"
+fi

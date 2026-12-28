@@ -1,0 +1,203 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+exec > >(tee -a /var/log/rakxol-postinstall.log) 2>&1
+trap 'rc=$?; echo "[ERROR] Fallo en linea ${LINENO}: ${BASH_COMMAND} (rc=${rc})" >&2' ERR
+
+DE="$(tr -d "[:space:]" < /tmp/rakxol-de 2>/dev/null || echo plasma)"
+rm -f /tmp/rakxol-de
+echo "[rakxol-postinstall] Escritorio seleccionado: $DE"
+
+# 1. Restaurar kernels desde /usr/lib/modules (mkarchiso limpia /boot)
+for kimg in /usr/lib/modules/*/vmlinuz; do
+  [[ -f "$kimg" ]] || continue
+  kdir="$(dirname "$kimg")"
+  if [[ -f "$kdir/pkgbase" ]]; then
+    pkgbase="$(tr -d "[:space:]" < "$kdir/pkgbase")"
+    install -Dm644 "$kimg" "/boot/vmlinuz-${pkgbase}"
+    echo "[rakxol-postinstall] Kernel restaurado: /boot/vmlinuz-${pkgbase}"
+  fi
+done
+if [[ ! -r /boot/vmlinuz-linux-zen || ! -r /boot/vmlinuz-linux-lts ]]; then
+  echo "[ERROR] Faltan /boot/vmlinuz-linux-zen o /boot/vmlinuz-linux-lts tras restaurar." >&2
+  exit 1
+fi
+
+# 2. Limpiar artefactos exclusivos del Live ISO antes de tocar paquetes
+rm -f /etc/mkinitcpio.conf.d/archiso.conf
+rm -f /etc/sysusers.d/rakxol-live.conf
+rm -f /etc/tmpfiles.d/rakxol-live.conf
+rm -f /etc/sudoers.d/liveuser
+rm -f /usr/local/bin/rakxol-fix-unpackfs /etc/systemd/system/rakxol-calamares-unpackfs.service /etc/systemd/system/multi-user.target.wants/rakxol-calamares-unpackfs.service
+rm -f /etc/xdg/kscreenlockerrc
+rm -f /usr/local/bin/rakxol-live-skel /etc/systemd/system/rakxol-live-skel.service /etc/systemd/system/multi-user.target.wants/rakxol-live-skel.service
+rm -f /etc/polkit-1/rules.d/49-rakxol-live.rules
+rm -f /etc/sddm.conf.d/autologin.conf
+rm -f /usr/local/bin/rakxol-install
+if id liveuser >/dev/null 2>&1; then
+  userdel -r liveuser 2>/dev/null || userdel liveuser 2>/dev/null || true
+fi
+groupdel liveuser 2>/dev/null || true
+rm -rf /home/liveuser
+rm -f /root/.automated_script.sh /root/.zlogin
+rm -f /etc/systemd/system/etc-pacman.d-gnupg.mount
+rm -f /etc/systemd/system/pacman-init.service
+rm -rf /etc/pacman.d/gnupg
+pacman-key --init
+pacman-key --populate archlinux
+gpgconf --homedir /etc/pacman.d/gnupg --kill all 2>/dev/null || true
+rm -f /etc/systemd/system/livecd-alsa-unmuter.service
+rm -f /etc/systemd/system/livecd-talk.service
+rm -f /etc/systemd/system/choose-mirror.service
+rm -rf /etc/systemd/system/getty@tty1.service.d
+
+# 3. Eliminar escritorio no seleccionado (antes de configurar Snapper)
+if [[ "$DE" == "xfce" ]]; then
+  mapfile -t rm_pkgs < <(pacman -Qq plasma-meta konsole dolphin kate ark gwenview spectacle xdg-desktop-portal-kde 2>/dev/null || true)
+  if [[ "${#rm_pkgs[@]}" -gt 0 ]]; then
+    pacman -Rns --noconfirm "${rm_pkgs[@]}" || echo "[AVISO] Algunos paquetes de Plasma se conservaron por dependencias."
+  fi
+  if ! command -v labwc >/dev/null 2>&1; then
+    rm -f /usr/share/wayland-sessions/xfce-wayland.desktop
+  fi
+else
+  mapfile -t rm_pkgs < <(pacman -Qqg xfce4 xfce4-goodies 2>/dev/null | grep -vxE "gvfs|pavucontrol|network-manager-applet|polkit-gnome" | sort -u || true)
+  if [[ "${#rm_pkgs[@]}" -gt 0 ]]; then
+    pacman -Rns --noconfirm "${rm_pkgs[@]}" || echo "[AVISO] Algunos paquetes de XFCE se conservaron por dependencias."
+  fi
+fi
+
+if [[ "$DE" == "xfce" ]]; then
+  PRESET="/usr/share/rakxol-branding/presets/xfce"
+  if [[ ! -f /usr/share/sddm/themes/breeze/Main.qml ]]; then
+    sed -i 's/^Current=breeze/Current=maldives/' /etc/sddm.conf.d/10-rakxol-theme.conf 2>/dev/null || true
+    sed -i '/^CursorTheme=breeze_cursors/d' /etc/sddm.conf.d/10-rakxol-theme.conf 2>/dev/null || true
+    rm -rf /usr/share/sddm/themes/breeze
+    if [[ -f /usr/share/sddm/themes/maldives/metadata.desktop ]] && ! grep -q "^QtVersion=" /usr/share/sddm/themes/maldives/metadata.desktop; then
+      echo "QtVersion=6" >> /usr/share/sddm/themes/maldives/metadata.desktop
+    fi
+    if [[ -f /usr/share/backgrounds/rakxol/0411.jpg ]] && [[ -d /usr/share/sddm/themes/maldives ]]; then
+      cp -f /usr/share/backgrounds/rakxol/0411.jpg /usr/share/sddm/themes/maldives/0411.jpg
+      chmod 644 /usr/share/sddm/themes/maldives/0411.jpg
+      if [[ -f /usr/share/sddm/themes/maldives/theme.conf ]]; then
+        if grep -q '^background=' /usr/share/sddm/themes/maldives/theme.conf; then
+          sed -i 's|^background=.*|background=0411.jpg|' /usr/share/sddm/themes/maldives/theme.conf
+        else
+          sed -i '/^\[General\]/a background=0411.jpg' /usr/share/sddm/themes/maldives/theme.conf
+        fi
+      fi
+    fi
+  fi
+else
+  PRESET="/usr/share/rakxol-branding/presets/kde"
+fi
+if [[ -d "$PRESET" ]]; then
+  cp -a "$PRESET/." /etc/skel/
+  if [[ "$DE" == "xfce" ]]; then
+    rm -rf /etc/skel/.config/kwinrc /etc/skel/.config/kwinrulesrc /etc/skel/.config/krunnerrc /etc/skel/.config/baloofileinformationrc /etc/skel/.config/panel-colorizer
+  fi
+  while IFS=: read -r uname _ uid gid _ uhome _; do
+    if [[ "$uid" -ge 1000 && "$uname" != "nobody" && "$uname" != "liveuser" && -d "$uhome" ]]; then
+      cp -a "$PRESET/." "$uhome/"
+      if [[ "$DE" == "xfce" ]]; then
+        rm -rf "$uhome/.config/kwinrc" "$uhome/.config/kwinrulesrc" "$uhome/.config/krunnerrc" "$uhome/.config/baloofileinformationrc" "$uhome/.config/panel-colorizer"
+      fi
+      chown -R "${uid}:${gid}" "$uhome/.config"
+    fi
+  done < /etc/passwd
+fi
+
+# 4. Regenerar initramfs para ambos kernels (linux-zen y linux-lts)
+mkinitcpio -P
+
+# 5. Generar limine.conf e instalar Limine (UEFI o BIOS)
+ROOT_SRC="$(findmnt -no SOURCE /)"
+ROOT_DEV="${ROOT_SRC%%\[*}"
+ROOT_UUID="$(blkid -s UUID -o value "$ROOT_DEV")"
+ROOT_FS="$(findmnt -no FSTYPE /)"
+MACHINE_ID="$(cat /etc/machine-id)"
+
+if [[ -f /usr/share/backgrounds/rakxol/wallpaper.jpg ]]; then
+  cp -f /usr/share/backgrounds/rakxol/wallpaper.jpg /boot/rakxol-wallpaper.jpg
+fi
+ROOTFLAGS=""
+if [[ "$ROOT_FS" == "btrfs" ]]; then
+  ROOTFLAGS="rootflags=subvol=@"
+fi
+
+{
+  echo "timeout: 5"
+  echo "default_entry: Rakxol Arch Linux/Linux Zen"
+  echo "remember_last_entry: no"
+  echo "interface_branding: Rakxol Arch Linux"
+  echo "interface_branding_color: 6"
+  echo "backdrop: 000000"
+  if [[ -f /boot/rakxol-wallpaper.jpg ]]; then
+    echo "wallpaper: boot():/rakxol-wallpaper.jpg"
+    echo "wallpaper_style: centered"
+  fi
+  echo ""
+  echo "/+Rakxol Arch Linux"
+  echo "comment: machine-id=${MACHINE_ID}"
+  echo "    //Linux Zen"
+  echo "    protocol: linux"
+  echo "    path: boot():/vmlinuz-linux-zen"
+  echo "    cmdline: root=UUID=${ROOT_UUID}${ROOTFLAGS:+ $ROOTFLAGS} rw quiet"
+  if [[ -f /boot/intel-ucode.img ]]; then echo "    module_path: boot():/intel-ucode.img"; fi
+  if [[ -f /boot/amd-ucode.img ]]; then echo "    module_path: boot():/amd-ucode.img"; fi
+  echo "    module_path: boot():/initramfs-linux-zen.img"
+  echo ""
+  echo "    //Linux LTS"
+  echo "    protocol: linux"
+  echo "    path: boot():/vmlinuz-linux-lts"
+  echo "    cmdline: root=UUID=${ROOT_UUID}${ROOTFLAGS:+ $ROOTFLAGS} rw quiet"
+  if [[ -f /boot/intel-ucode.img ]]; then echo "    module_path: boot():/intel-ucode.img"; fi
+  if [[ -f /boot/amd-ucode.img ]]; then echo "    module_path: boot():/amd-ucode.img"; fi
+  echo "    module_path: boot():/initramfs-linux-lts.img"
+} > /boot/limine.conf
+
+if [[ -d /sys/firmware/efi ]]; then
+  mkdir -p /boot/EFI/limine /boot/EFI/BOOT
+  cp /usr/share/limine/BOOTX64.EFI /boot/EFI/limine/BOOTX64.EFI
+  cp /usr/share/limine/BOOTX64.EFI /boot/EFI/BOOT/BOOTX64.EFI
+  BOOT_SRC="$(findmnt -no SOURCE /boot)"
+  BOOT_PK="$(lsblk -no PKNAME "$BOOT_SRC")"
+  BOOT_PART="$(cat "/sys/class/block/$(basename "$BOOT_SRC")/partition")"
+  efibootmgr --create --disk "/dev/${BOOT_PK}" --part "$BOOT_PART" --label "Rakxol Arch Linux (Limine)" --loader "\EFI\limine\BOOTX64.EFI" --unicode || echo "[AVISO] efibootmgr no pudo registrar NVRAM; queda fallback EFI/BOOT/BOOTX64.EFI."
+else
+  cp /usr/share/limine/limine-bios.sys /boot/limine-bios.sys
+  BIOS_DISK="/dev/$(lsblk -no PKNAME "$ROOT_DEV")"
+  limine bios-install "$BIOS_DISK" || echo "[AVISO] limine bios-install fallo en $BIOS_DISK."
+fi
+
+# 6. Configurar Snapper + limine-snapper-sync solo si la raiz es Btrfs
+if [[ "$ROOT_FS" == "btrfs" ]]; then
+  if mountpoint -q /.snapshots; then
+    umount /.snapshots
+  fi
+  if [[ -d /.snapshots ]]; then
+    rmdir /.snapshots || true
+  fi
+  snapper --no-dbus -c root create-config /
+  if btrfs subvolume show /.snapshots >/dev/null 2>&1; then
+    btrfs subvolume delete /.snapshots
+  fi
+  mkdir -p /.snapshots
+  mount /.snapshots
+  chmod 750 /.snapshots
+  sed -i "s/^ALLOW_GROUPS=.*/ALLOW_GROUPS=\"wheel\"/" /etc/snapper/configs/root
+  sed -i "s/^TIMELINE_CREATE=.*/TIMELINE_CREATE=\"no\"/" /etc/snapper/configs/root
+  sed -i "s/^NUMBER_LIMIT=.*/NUMBER_LIMIT=\"10\"/" /etc/snapper/configs/root
+  sed -i "s/^NUMBER_LIMIT_IMPORTANT=.*/NUMBER_LIMIT_IMPORTANT=\"5\"/" /etc/snapper/configs/root
+  sed -i "s|^#*ESP_PATH=.*|ESP_PATH=\"/boot\"|" /etc/limine-snapper-sync.conf
+  sed -i "s|^#*TARGET_OS_NAME=.*|TARGET_OS_NAME=\"Rakxol Arch Linux\"|" /etc/limine-snapper-sync.conf
+  sed -i "s|^#*SNAPPER_CONFIG_NAME=.*|SNAPPER_CONFIG_NAME=\"root\"|" /etc/limine-snapper-sync.conf
+  systemctl enable snapper-cleanup.timer limine-snapper-sync.service || true
+  snapper --no-dbus -c root create -d "Instalacion inicial Rakxol" || true
+  limine-snapper-sync || echo "[AVISO] limine-snapper-sync se sincronizara en el primer arranque."
+fi
+
+# 7. Quitar Calamares y este script del sistema instalado
+pacman -Rns --noconfirm calamares || echo "[AVISO] No se pudo desinstalar calamares."
+rm -f /usr/local/bin/rakxol-postinstall
+sync
+exit 0

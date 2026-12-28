@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+command -v polybar >/dev/null 2>&1 || exit 0
+SYSINI="$HOME/.config/polybar/system.ini"
+if [ -f "$SYSINI" ]; then
+  IFACE="$(ip route get 1.1.1.1 2>/dev/null | awk "{for(i=1;i<=NF;i++) if(\$i==\"dev\") {print \$(i+1); exit}}" || true)"
+  [ -z "$IFACE" ] && IFACE="$(ls -1 /sys/class/net 2>/dev/null | grep -vx lo | head -n 1 || true)"
+  BAT="$(ls -1 /sys/class/power_supply 2>/dev/null | grep -E "^BAT" | head -n 1 || true)"
+  AC="$(ls -1 /sys/class/power_supply 2>/dev/null | grep -E "^(AC|ADP)" | head -n 1 || true)"
+  BL="$(ls -1 /sys/class/backlight 2>/dev/null | head -n 1 || true)"
+  [ -n "$IFACE" ] && sed -i "s|^sys_network_interface =.*|sys_network_interface = ${IFACE}|" "$SYSINI"
+  [ -n "$BAT" ] && sed -i "s|^sys_battery =.*|sys_battery = ${BAT}|" "$SYSINI"
+  [ -n "$AC" ] && sed -i "s|^sys_adapter =.*|sys_adapter = ${AC}|" "$SYSINI"
+  [ -n "$BL" ] && sed -i "s|^sys_graphics_card =.*|sys_graphics_card = ${BL}|" "$SYSINI"
+fi
+sleep 1
+sh "$HOME/.config/polybar/launcher.sh" >/dev/null 2>&1 &
+sleep 2
+if pgrep -u "$UID" -x polybar >/dev/null 2>&1 && command -v xfce4-panel >/dev/null 2>&1; then
+  xfce4-panel --quit >/dev/null 2>&1 || true
+fi

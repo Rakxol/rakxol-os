@@ -1,0 +1,37 @@
+---
+componentName: rakxol
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 800px,520px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+
+strings:
+  productName: Rakxol Arch Linux
+  shortProductName: Rakxol OS
+  version: 2026.12
+  shortVersion: 2026.12
+  versionedName: Rakxol Arch Linux 2026.12
+  shortVersionedName: Rakxol 2026.12
+  bootloaderEntryName: Rakxol Arch Linux
+  productUrl: https://www.youtube.com/@rakxol
+  supportUrl: https://www.youtube.com/@rakxol
+  knownIssuesUrl: https://www.youtube.com/@rakxol
+  releaseNotesUrl: https://www.youtube.com/@rakxol
+
+images:
+  productLogo: "logo.jpg"
+  productIcon: "logo.jpg"
+  productWelcome: "logo.jpg"
+  productWallpaper: "wallpaper.jpg"
+
+slideshow: "show.qml"
+slideshowAPI: 2
+
+style:
+  sidebarBackground: "#141720"
+  sidebarText: "#e6edf3"
+  sidebarTextCurrent: "#141720"
+  sidebarBackgroundCurrent: "#89dceb"

@@ -1,0 +1,30 @@
+pkgname=rakxol-welcome
+pkgver=2.0.0
+pkgrel=1
+pkgdesc='Rakxol te da la bienvenida — app nativa Qt6 para KDE Plasma y XFCE'
+arch=('any')
+license=('MIT')
+depends=('python' 'python-pyqt6' 'qt6-svg' 'qt6-imageformats')
+source=(
+  'rakxol-welcome'
+  'rakxol_welcome_qt.py'
+  'welcome_app.py'
+  'dotfiles.json'
+  'install-dotfile.sh'
+  'optimize-kernel.sh'
+  'rakxol-welcome.desktop'
+  'rakxol-welcome.svg'
+)
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+
+package() {
+  install -Dm755 "$srcdir/rakxol-welcome" "$pkgdir/usr/bin/rakxol-welcome"
+  install -Dm755 "$srcdir/rakxol_welcome_qt.py" "$pkgdir/usr/share/rakxol-welcome/rakxol_welcome_qt.py"
+  install -Dm755 "$srcdir/welcome_app.py" "$pkgdir/usr/share/rakxol-welcome/welcome_app.py"
+  install -Dm644 "$srcdir/dotfiles.json" "$pkgdir/usr/share/rakxol-welcome/dotfiles.json"
+  install -Dm755 "$srcdir/install-dotfile.sh" "$pkgdir/usr/share/rakxol-welcome/scripts/install-dotfile.sh"
+  install -Dm755 "$srcdir/optimize-kernel.sh" "$pkgdir/usr/share/rakxol-welcome/scripts/optimize-kernel.sh"
+  install -Dm644 "$srcdir/rakxol-welcome.desktop" "$pkgdir/usr/share/applications/rakxol-welcome.desktop"
+  install -Dm644 "$srcdir/rakxol-welcome.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/rakxol-welcome.svg"
+  install -d "$pkgdir/usr/share/rakxol-welcome/web/previews"
+}
