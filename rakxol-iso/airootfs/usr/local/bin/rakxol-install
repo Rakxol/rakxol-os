@@ -1,2 +1,2 @@
 #!/usr/bin/env bash
-exec pkexec /usr/bin/calamares
+exec pkexec /usr/bin/calamares -style fusion
