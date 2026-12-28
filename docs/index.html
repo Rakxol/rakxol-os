@@ -5,112 +5,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rakxol OS — Arch Linux amigable y personalizable con dotfiles</title>
   <style>
-    :root {
-      --bg: #0f111a;
-      --surface: #181b28;
-      --surface-alt: #1f2435;
-      --border: #2c334a;
-      --text: #e4e9f7;
-      --muted: #9aa5c4;
-      --accent: #89dceb;
-      --accent-2: #a78bfa;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
-    header {
-      padding: 64px 0 48px;
-      border-bottom: 1px solid var(--border);
-      background: radial-gradient(circle at top right, rgba(137,220,235,0.12), transparent 55%);
-    }
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(137,220,235,0.12);
-      border: 1px solid rgba(137,220,235,0.35);
-      color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
-    h1 { font-size: clamp(2.1rem, 4.5vw, 3.2rem); line-height: 1.15; margin-bottom: 14px; }
-    h2 { font-size: 1.55rem; margin-bottom: 16px; color: #f3f6ff; }
-    h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--accent); }
-    .lead { font-size: 1.12rem; color: var(--muted); max-width: 720px; margin-bottom: 28px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-block;
-      padding: 10px 20px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #0f111a;
-      border-color: var(--accent);
-    }
-    .btn-primary:hover { opacity: 0.92; text-decoration: none; }
-    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .card p, .card li { color: var(--muted); font-size: 0.95rem; }
-    .card ul { padding-left: 18px; margin-top: 8px; }
-    .card li { margin-bottom: 5px; }
-    .shot {
-      background: var(--surface-alt);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 36px 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-    code, pre {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 0.88rem;
-    }
-    code {
-      background: var(--surface-alt);
-      padding: 2px 6px;
-      border-radius: 5px;
-      color: #c6d4f7;
-    }
-    pre {
-      background: #0b0d14;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      overflow-x: auto;
-      color: #dbe4ff;
-      margin-top: 12px;
-    }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .tag {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-    }
-    footer { padding: 36px 0; color: var(--muted); font-size: 0.9rem; text-align: center; }
+    :root { --bg:#0f111a; --surface:#181b28; --surface-alt:#1f2435; --border:#2c334a; --text:#e4e9f7; --muted:#9aa5c4; --accent:#89dceb; --warn:#f9e2af; --warn-bg:rgba(249,226,175,0.1); --warn-bd:rgba(249,226,175,0.35); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .container { max-width:1080px; margin:0 auto; padding:0 24px; }
+    header { padding:64px 0 48px; border-bottom:1px solid var(--border); background:radial-gradient(circle at top right,rgba(137,220,235,0.12),transparent 55%); }
+    .badge { display:inline-block; padding:4px 12px; border-radius:999px; background:rgba(137,220,235,0.12); border:1px solid rgba(137,220,235,0.35); color:var(--accent); font-size:0.82rem; font-weight:600; margin-bottom:18px; }
+    h1 { font-size:clamp(2.1rem,4.5vw,3.2rem); line-height:1.15; margin-bottom:14px; }
+    h2 { font-size:1.55rem; margin-bottom:12px; color:#f3f6ff; }
+    h3 { font-size:1.08rem; margin-bottom:6px; color:var(--accent); }
+    .section-lead { color:var(--muted); margin-bottom:20px; max-width:780px; }
+    .lead { font-size:1.12rem; color:var(--muted); max-width:740px; margin-bottom:26px; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { display:inline-block; padding:10px 18px; border-radius:8px; font-weight:600; font-size:0.93rem; border:1px solid var(--border); background:var(--surface); color:var(--text); }
+    .btn-primary { background:var(--accent); color:#0f111a; border-color:var(--accent); }
+    .btn-primary:hover { opacity:0.92; text-decoration:none; }
+    section { padding:48px 0; border-bottom:1px solid var(--border); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:10px; }
+    .card p, .card li { color:var(--muted); font-size:0.94rem; }
+    .card ul { padding-left:18px; }
+    .card li { margin-bottom:4px; }
+    .dot-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; }
+    .dot-head h3 { margin:0; }
+    .pills { display:flex; flex-wrap:wrap; gap:6px; }
+    .pill { background:var(--surface-alt); border:1px solid var(--border); color:#c6d4f7; padding:2px 9px; border-radius:999px; font-size:0.78rem; }
+    .pill-accent { background:rgba(137,220,235,0.12); border-color:rgba(137,220,235,0.35); color:var(--accent); }
+    .pill-warn { background:var(--warn-bg); border-color:var(--warn-bd); color:var(--warn); }
+    .meta-note { color:#d7e1ff; font-size:0.9rem; }
+    .warn-box { background:var(--warn-bg); border:1px solid var(--warn-bd); color:var(--warn); padding:8px 11px; border-radius:8px; font-size:0.86rem; }
+    .notes { margin-top:2px; }
+    .dot-foot { margin-top:auto; padding-top:10px; border-top:1px solid var(--border); font-size:0.86rem; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
+    .dot-links { display:flex; flex-wrap:wrap; gap:8px; }
+    .muted { color:var(--muted); font-size:0.85em; }
+    .table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
+    table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+    th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { background:var(--surface-alt); color:#f3f6ff; font-weight:600; }
+    tr:last-child td { border-bottom:none; }
+    .shot { background:var(--surface-alt); border:1px dashed var(--border); border-radius:12px; padding:34px 20px; text-align:center; color:var(--muted); font-size:0.92rem; }
+    code, pre { font-family:JetBrains Mono,ui-monospace,monospace; font-size:0.85rem; }
+    code { background:var(--surface-alt); padding:2px 6px; border-radius:5px; color:#c6d4f7; }
+    pre { background:#0b0d14; border:1px solid var(--border); border-radius:10px; padding:16px; overflow-x:auto; color:#dbe4ff; margin-top:12px; }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+    .tag { background:var(--surface-alt); border:1px solid var(--border); color:var(--text); padding:4px 10px; border-radius:6px; font-size:0.84rem; }
+    footer { padding:36px 0; color:var(--muted); font-size:0.9rem; text-align:center; }
   </style>
 </head>
 <body>
@@ -120,124 +62,94 @@
       <h1>Rakxol OS</h1>
       <p class="lead">Una distribucion basada en Arch Linux pensada para ser <strong>amigable con quienes quieren entrar al mundo de Linux</strong> y hacer que <strong>personalizar el escritorio con dotfiles</strong> sea sencillo desde el primer arranque.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#contenido">Ver que incluye</a>
+        <a class="btn btn-primary" href="#welcome">App rakxol-welcome</a>
+        <a class="btn" href="#dotfiles">Dotfiles instalables</a>
+        <a class="btn" href="#creditos">Creditos y licencias</a>
         <a class="btn" href="#capturas">Capturas</a>
-        <a class="btn" href="https://github.com/rakxol/rakxol-os">Codigo en GitHub</a>
-        <a class="btn" href="https://www.youtube.com/@rakxol">Canal Rakxol</a>
+        <a class="btn" href="https://github.com/Rakxol/rakxol-os">GitHub</a>
       </div>
     </div>
   </header>
-
   <main class="container">
     <section id="filosofia">
       <h2>Premisa y filosofia</h2>
       <div class="grid">
-        <div class="card">
-          <h3>Entrar a Linux sin muros</h3>
-          <p>Instalacion grafica con Calamares, sesion en espanol de Mexico y la app nativa <code>rakxol-welcome</code> para dar el primer paso sin depender de comandos complejos.</p>
-        </div>
-        <div class="card">
-          <h3>Dotfiles accesibles</h3>
-          <p>Presets preconfigurados de <strong>KDE Plasma</strong> y <strong>XFCE</strong> listos para usar y modificar: aprendes a personalizar partiendo de un entorno funcional.</p>
-        </div>
-        <div class="card">
-          <h3>Experimentar sin miedo</h3>
-          <p>Arranque con <strong>Limine</strong> y snapshots con <strong>Snapper</strong> (<code>limine-snapper-sync</code>) para revertir cambios si una prueba rompe algo.</p>
-        </div>
+        <div class="card"><h3>Entrar a Linux sin muros</h3><p>Instalacion grafica con Calamares, sesion en espanol de Mexico y bienvenida guiada para dar el primer paso sin depender de comandos complejos.</p></div>
+        <div class="card"><h3>Dotfiles accesibles</h3><p>Presets funcionales de <strong>KDE Plasma</strong> y <strong>XFCE</strong> listos para usar, mas un selector grafico para explorar e instalar dotfiles de la comunidad.</p></div>
+        <div class="card"><h3>Experimentar sin miedo</h3><p>Arranque con <strong>Limine</strong> y snapshots con <strong>Snapper</strong> (<code>limine-snapper-sync</code>), ademas de respaldos locales de dotfiles.</p></div>
       </div>
     </section>
-
-    <section id="contenido">
-      <h2>Que contiene Rakxol OS</h2>
+    <section id="welcome">
+      <h2>Funcion principal: rakxol-welcome (2.0.0-1)</h2>
+      <p class="section-lead">Es el centro de control nativo de Rakxol OS (<strong>Python + PyQt6</strong>, consistente en KDE Plasma y XFCE) para personalizar y mantener el sistema despues de instalarlo.</p>
       <div class="grid">
-        <div class="card">
-          <h3>Base del sistema</h3>
-          <ul>
-            <li>Arch Linux construida con <code>archiso</code></li>
-            <li>Kernels <code>linux-zen</code> y <code>linux-lts</code></li>
-            <li>Instalador grafico <strong>Calamares</strong> (<code>3.4.2-2</code>)</li>
-            <li><strong>Limine</strong> + <strong>Snapper</strong> (<code>1.33.3-1</code>)</li>
-            <li>AUR helper <code>yay</code> (<code>13.1.1-1</code>)</li>
-            <li>Inicio de sesion con <strong>SDDM (Qt6)</strong></li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Perfiles de escritorio</h3>
-          <ul>
-            <li><strong>KDE Plasma:</strong> KWin, Kitty, btop, cava, Starship, Neovim, fish y fastfetch con <code>xolRiko2</code></li>
-            <li><strong>XFCE:</strong> tema Lavanda-Dark-Compact-Tokyonight, Polybar, iconos Adwaita y fondo dinamico</li>
-            <li><strong>rakxol-welcome (2.0.0-1):</strong> bienvenida nativa en Python + PyQt6</li>
-            <li><strong>Scripts propios:</strong> <code>rakxol-postinstall</code> y <code>rakxol-xfce-wallpaper</code></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top: 16px;">
-        <h3>Herramientas, utilidades y tipografias incluidas</h3>
-        <div class="tags">
-          <span class="tag">firefox-i18n-es-mx</span>
-          <span class="tag">pavucontrol</span>
-          <span class="tag">gvfs</span>
-          <span class="tag">polkit-gnome</span>
-          <span class="tag">xorg-xrandr</span>
-          <span class="tag">python-pyqt6</span>
-          <span class="tag">qt6-svg</span>
-          <span class="tag">qt6-imageformats</span>
-          <span class="tag">papirus-icon-theme</span>
-          <span class="tag">breeze-gtk</span>
-          <span class="tag">kitty</span>
-          <span class="tag">starship</span>
-          <span class="tag">neovim</span>
-          <span class="tag">fastfetch</span>
-          <span class="tag">btop</span>
-          <span class="tag">cava</span>
-          <span class="tag">polybar</span>
-          <span class="tag">dunst</span>
-          <span class="tag">mpd / mpc / ncmpcpp</span>
-          <span class="tag">otf-font-awesome</span>
-          <span class="tag">ttf-jetbrains-mono</span>
-          <span class="tag">ttf-iosevka-nerd</span>
-          <span class="tag">ttf-material-icons</span>
-          <span class="tag">ttf-material-symbols-variable</span>
-        </div>
+        <div class="card"><h3>Explorador de dotfiles</h3><p>Carga la galeria de <code>dotfiles.json</code> con buscador por nombre, compositor o autor, filtros por protocolo y dificultad, vista de licencia, enlaces y avisos.</p></div>
+        <div class="card"><h3>Recomendaciones por hardware</h3><p>Analiza tu equipo (<code>build_hardware_advice</code> y <code>dotfile_fits</code>) para sugerir compatibilidad y advertir detalles como Wayland/NVIDIA, Sway o uso de ZRAM.</p></div>
+        <div class="card"><h3>Instalacion asistida</h3><p>Lanza <code>scripts/install-dotfile.sh</code> en una terminal para instalar el dotfile seleccionado sin copiar ni armar comandos manualmente.</p></div>
+        <div class="card"><h3>Catalogo de aplicaciones</h3><p>Reune paquetes y utilidades comunes para dejar listo el sistema desde la misma interfaz.</p></div>
+        <div class="card"><h3>Ajustes de kernel</h3><p>Integra opciones y optimizaciones apoyadas en <code>optimize-kernel.sh</code>.</p></div>
+        <div class="card"><h3>Respaldos y creditos</h3><p>Administra la carpeta local de respaldos de dotfiles para revertir cambios y muestra creditos directos a los autores base.</p></div>
       </div>
     </section>
-
+    <section id="dotfiles">
+      <h2>Dotfiles incluidos por defecto en la ISO</h2>
+      <div class="grid-2" style="margin-bottom:32px;">
+<article class="card"><span class="pill pill-accent" style="margin-bottom:10px;display:inline-block;">Preset XFCE (por defecto)</span><h3>dotfiles-xfce</h3><p>Lavanda-Dark-Compact-Tokyonight, Polybar y configuraciones base. El repo original usa Vortex-Dark-Icons; el preset actual de Rakxol OS aplica iconos Adwaita.</p><div class="dot-foot"><div><strong>Autor:</strong> Rajkumar-justcoder · <strong>Licencia:</strong> MIT</div><div class="dot-links"><a href="https://github.com/Rajkumar-justcoder/dotfiles-xfce" target="_blank" rel="noopener">Repositorio</a></div></div></article>
+<article class="card"><span class="pill pill-accent" style="margin-bottom:10px;display:inline-block;">Preset KDE Plasma (por defecto)</span><h3>My-KDE-Dotfiles</h3><p>KWin, Kitty, btop, cava, Starship, Neovim, fish y fastfetch adaptado con xolRiko2.</p><div class="dot-foot"><div><strong>Autor:</strong> youngcoder45 · <strong>Licencia:</strong> Verificar en el repositorio</div><div class="dot-links"><a href="https://github.com/youngcoder45/My-KDE-Dotfiles" target="_blank" rel="noopener">Repositorio</a></div></div></article>
+      </div>
+      <h2>Catalogo de dotfiles instalables (10)</h2>
+      <p class="section-lead">Proyectos listados en <code>dotfiles.json</code> e instalables desde <code>rakxol-welcome</code>. Cada uno se obtiene desde su repositorio original y conserva sus avisos y condiciones.</p>
+      <div class="grid-2">
+<article class="card dot-card"><div class="dot-head"><h3>Caelestia KDE</h3><code>caelestia-kde</code></div><div class="pills"><span class="pill pill-accent">KDE Plasma 6</span><span class="pill">Wayland</span><span class="pill">Baja</span><span class="pill">GPL-3.0-or-later</span></div><p class="meta-note"><strong>Recomendacion:</strong> Port de Caelestia sobre KDE Plasma 6 Wayland manteniendo KWin y las apps de Plasma.</p><p class="warn-box"><strong>Aviso:</strong> Mantiene KDE Plasma 6 y sus apps; ideal si vienes de Windows o quieres algo visual sin aprender un tiling WM.</p><ul class="notes"><li>Solo soporta Wayland (X11 no soportado).</li><li>Requiere KDE Plasma 6, systemd y Qt 6.9 o superior.</li><li>Si se actualiza KWin o Qt en caliente, el instalador exige reiniciar sesión antes de continuar.</li></ul><div class="dot-foot"><div><strong>Autor:</strong> caelestia-kde (ladybug-me, 0xSolanaceae)<br><span class="muted">Port de caelestia-dots/shell (@soramanew)</span></div><div class="dot-links"><a href="https://github.com/caelestia-kde/caelestia" target="_blank" rel="noopener">Repositorio</a></div></div></article>
+<article class="card dot-card"><div class="dot-head"><h3>end-4 (illogical-impulse)</h3><code>end-4</code></div><div class="pills"><span class="pill pill-accent">Hyprland</span><span class="pill">Wayland</span><span class="pill">Media</span><span class="pill">GPL-3.0</span></div><p class="meta-note"><strong>Recomendacion:</strong> Uno de los rices de Hyprland más completos; incluye ./setup uninstall y pasos separados (install-deps, install-setups, install-files).</p><p class="warn-box"><strong>Aviso:</strong> Instalador ordenado con ./setup uninstall, pero Hyprland y sus atajos tienen curva de aprendizaje.</p><ul class="notes"><li>No ejecutar con sudo ni como root (prevent_sudo_or_root).</li><li>El antiguo ./install.sh fue reemplazado por ./setup install.</li></ul><div class="dot-foot"><div><strong>Autor:</strong> end-4</div><div class="dot-links"><a href="https://github.com/end-4/dots-hyprland" target="_blank" rel="noopener">Repositorio</a> · <a href="https://ii.clsty.link" target="_blank" rel="noopener">Sitio oficial</a></div></div></article>
+<article class="card dot-card"><div class="dot-head"><h3>Serpantinum</h3><code>serpantinum</code></div><div class="pills"><span class="pill pill-accent">Hyprland, Niri, Sway, Mango, Umbriel</span><span class="pill">Wayland</span><span class="pill">Media-Alta</span><span class="pill">AGPL-3.0-or-later</span></div><p class="meta-note"><strong>Recomendacion:</strong> Shell Wayland multi-compositor con motor PipeWire propio, filtro gamma y rollback en actualizaciones.</p><p class="warn-box"><strong>Aviso:</strong> Es solo el shell: tú configuras monitores, atajos y autostart en el archivo del compositor.</p><ul class="notes"><li>Licencia AGPL-3.0-or-later.</li><li>Es un shell (no dotfiles completos): monitores, atajos y autostart quedan a cargo del usuario.</li><li>En Arch instala Umbriel desde AUR si se elige.</li></ul><div class="dot-foot"><div><strong>Autor:</strong> ilyamiro (Illia Miroshnichenko)<br><span class="muted">Usa serpantinum-audio y serpantinum-gamma</span></div><div class="dot-links"><a href="https://github.com/ilyamiro/serpantinum" target="_blank" rel="noopener">Repositorio</a> · <a href="https://serpantinum.dev" target="_blank" rel="noopener">Sitio oficial</a></div></div></article>
+<article class="card dot-card"><div class="dot-head"><h3>KooL&#x27;s Hyprland-Dots (LinuxBeginnings)</h3><code>jakoolit</code></div><div class="pills"><span class="pill pill-accent">Hyprland</span><span class="pill">Wayland</span><span class="pill">Alta</span><span class="pill">GPL-3.0</span></div><p class="meta-note"><strong>Recomendacion:</strong> Colección madura de configs para Hyprland mantenida ahora por LinuxBeginnings; requiere instalar paquetes base aparte.</p><p class="warn-box"><strong>Aviso:</strong> Solo copia configuraciones sin instalar paquetes; exige resolver dependencias, monitores y variables NVIDIA a mano.</p><ul class="notes"><li>Confirmados copy.sh, Distro-Hyprland.sh y LICENSE.md en LinuxBeginnings/Hyprland-Dots (~117 MiB al clonar); falta revisar internamente a qué repo apunta Distro-Hyprland.sh.</li><li>No instala paquetes; solo copia configuraciones.</li><li>No usar sh &lt;(curl ...) desde fish shell.</li></ul><div class="dot-foot"><div><strong>Autor:</strong> LinuxBeginnings (Dwilliams)<br><span class="muted">Creado originalmente por JaKooLit (repo archivado en marzo de 2026)</span></div><div class="dot-links"><a href="https://github.com/LinuxBeginnings/Hyprland-Dots" target="_blank" rel="noopener">Repositorio</a> · <a href="https://github.com/JaKooLit/Hyprland-Dots" target="_blank" rel="noopener">Repo anterior</a> · <a href="https://github.com/LinuxBeginnings" target="_blank" rel="noopener">Sitio oficial</a></div></div></article>
+<article class="card dot-card"><div class="dot-head"><h3>Dux Modular Shell (DMS)</h3><code>dux-shell</code></div><div class="pills"><span class="pill pill-accent">niri, Hyprland, Sway, MangoWC, labwc, Scroll, Miracle WM</span><span class="pill">Wayland</span><span class="pill">Baja</span><span class="pill">MIT</span></div><p class="meta-note"><strong>Recomendacion:</strong> La integración más limpia: licencia MIT, paquete directo en repo extra de Arch y soporte multi-compositor.</p><p class="warn-box"><strong>Aviso:</strong> Instalación limpia desde repo extra de Arch; si eliges Hyprland o Niri solo necesitas aprender atajos básicos.</p><ul class="notes"><li>Alternativa oficial: curl -fsSL https://install.duxlabs.dev | sh (o AUR: dux-shell-git).</li></ul><div class="dot-foot"><div><strong>Autor:</strong> duxlabs-dev (Avenge Media LLC)<br><span class="muted">Quickshell + Go (dux-qt-runtime, dgop, dsearch)</span></div><div class="dot-links"><a href="https://github.com/duxlabs-dev/dux-shell" target="_blank" rel="noopener">Repositorio</a> · <a href="https://duxlabs.dev" target="_blank" rel="noopener">Sitio oficial</a></div></div></article>
+<article class="card dot-card"><div class="dot-head"><h3>ML4W LightCrimson</h3><code>ml4w-lightcrimson</code></div><div class="pills"><span class="pill pill-accent">Hyprland</span><span class="pill">Wayland</span><span class="pill">Media</span><span class="pill">GPL-3.0</span></div><p class="meta-note"><strong>Recomendacion:</strong> Shell Quickshell sobre ML4W con fondos en video por escritorio y 3 temas via dotswitch (LightCrimson, BA Inspired, HyperBA).</p><p class="warn-box"><strong>Aviso:</strong> Combina ML4W + Quickshell + mpvpaper desde AUR; requiere resolver dependencias de AUR si usas Arch puro.</p><ul class="notes"><li>Ejecuta antes el instalador oficial de ML4W y enmascara el servicio de SwayNC.</li><li>mpvpaper requiere AUR en Arch puro (paru o yay).</li></ul><div class="dot-foot"><div><strong>Autor:</strong> yurihikari<br><span class="muted">Construido sobre ML4W (mylinuxforwork/dotfiles) y Quickshell</span></div><div class="dot-links"><a href="https://github.com/yurihikari/ml4w-lightcrimson-dotfiles" target="_blank" rel="noopener">Repositorio</a></div></div></article>
+<article class="card dot-card"><div class="dot-head"><h3>iNiR</h3><code>inir</code></div><div class="pills"><span class="pill pill-accent">Niri, Umbriel, Hyprland (experimental), Jay (experimental)</span><span class="pill">Wayland</span><span class="pill">Media</span><span class="pill">GPL-3.0 (+ NOTICE)</span></div><p class="meta-note"><strong>Recomendacion:</strong> 5 familias intercambiables en vivo (Material, Waffle, iRiS, NiHiL, ANSi) sobre Niri/Umbriel con rollback automático en inir update.</p><p class="warn-box"><strong>Aviso:</strong> Instalador guiado con rollback; pensado para quien ya se siente cómodo usando Niri o Umbriel.</p><ul class="notes"><li>El instalador es interactivo y muestra el plan antes de aplicar cambios.</li><li>Incluir atribución de NOTICE además de GPL-3.0.</li></ul><div class="dot-foot"><div><strong>Autor:</strong> snowarch<br><span class="muted">Inspirado en end-4/dots-hyprland; usa qs-rs, inir-hub, inir-accel, inir-cli, inir-files</span></div><div class="dot-links"><a href="https://github.com/snowarch/iNiR" target="_blank" rel="noopener">Repositorio</a> · <a href="https://inir.space" target="_blank" rel="noopener">Sitio oficial</a></div></div></article>
+<article class="card dot-card"><div class="dot-head"><h3>gh0stzk dotfiles</h3><code>gh0stzk</code></div><div class="pills"><span class="pill pill-accent">BSPWM</span><span class="pill">X11</span><span class="pill">Media</span><span class="pill">GPL-3.0</span></div><p class="meta-note"><strong>Recomendacion:</strong> Respaldo X11 ultraligero (&lt;600 MB RAM) con 18 temas intercambiables y ZSH nativo optimizado.</p><p class="warn-box"><strong>Aviso:</strong> Listo para usar tras instalar, pero BSPWM se maneja principalmente con teclado y el script requiere revisar una URL sin TLS.</p><ul class="notes"><li>Diseñado para 1600x900 @ 96 DPI en 1 monitor (autodetecta hasta 4).</li><li>Requiere systemd, NetworkManager y un display manager (lightdm recomendado).</li><li>El enlace del instalador en el README usa http:// (sin TLS); revisa el script antes de ejecutarlo.</li></ul><div class="dot-foot"><div><strong>Autor:</strong> gh0stzk</div><div class="dot-links"><a href="https://github.com/gh0stzk/dotfiles" target="_blank" rel="noopener">Repositorio</a> · <a href="https://github.com/gh0stzk/dotfiles/wiki" target="_blank" rel="noopener">Sitio oficial</a></div></div></article>
+<article class="card dot-card"><div class="dot-head"><h3>CyberArch-Shell</h3><code>cyberarch-shell</code></div><div class="pills"><span class="pill pill-accent">Hyprland (&gt;= 0.56)</span><span class="pill">Wayland</span><span class="pill">Alta</span><span class="pill pill-warn">Sin especificar</span></div><p class="meta-note"><strong>Recomendacion:</strong> Rice temático Cyberpunk 2077 con UI en español, editor de HUD multi-monitor y script uninstall.sh incluido.</p><p class="warn-box"><strong>Aviso:</strong> Exige Hyprland &gt;= 0.56 activo, yay/paru y atención a los prompts de Display Manager y hooks de pacman.</p><ul class="notes"><li>Sin LICENSE en la raíz: no redistribuir archivos dentro de la ISO.</li><li>Exige Hyprland &gt;= 0.56, yay/paru y ejecutarse dentro de una sesión Hyprland activa.</li><li>En el prompt de Display Manager, responder N evita reemplazar tu greeter actual por SDDM (netwatch).</li></ul><div class="dot-foot"><div><strong>Autor:</strong> ARCANGEL0<br><span class="muted">Construido con AGS v3/Astal, Quickshell, cool-retro-term, Rio, hyprbars</span></div><div class="dot-links"><a href="https://github.com/ARCANGEL0/CyberArch-Shell" target="_blank" rel="noopener">Repositorio</a></div></div></article>
+<article class="card dot-card"><div class="dot-head"><h3>Ryoku (Amaterasu)</h3><code>ryoku</code></div><div class="pills"><span class="pill pill-accent">Hyprland, Niri</span><span class="pill">Wayland</span><span class="pill">Media-Alta</span><span class="pill">GPL-3.0</span></div><p class="meta-note"><strong>Recomendacion:</strong> Entorno completo (Ryoku 1.0) sobre Hyprland/Niri con launcher unificado, panel lateral, Ryoku Settings, subshells intercambiables, ryoku rollback (10 builds) y ryoku recovery.</p><p class="warn-box"><strong>Aviso:</strong> No es solo un dotfile: añade el repositorio firmado de Ryoku, reemplaza shells/daemons en conflicto y reescribe tu escritorio en sitio. Conviene probar primero --dry-run.</p><ul class="notes"><li>El instalador (ryoku-shell-installer/install.sh) reescribe la configuración en sitio y sigue en pruebas en distinto hardware; haz respaldo antes.</li><li>Agrega el repositorio firmado oficial de Ryoku a pacman y te mueve de shells/daemons en conflicto.</li><li>Ejecuta primero con --dry-run para revisar cada cambio antes de aplicar.</li></ul><div class="dot-foot"><div><strong>Autor:</strong> Ryoku-dev (@neur0map)<br><span class="muted">Basado parcialmente en iNiR (Shape / Shima)</span></div><div class="dot-links"><a href="https://github.com/ryoku-dev/ryoku" target="_blank" rel="noopener">Repositorio</a> · <a href="https://ryoku.dev" target="_blank" rel="noopener">Sitio oficial</a></div></div></article>
+      </div>
+    </section>
+    <section id="creditos">
+      <h2>Creditos y licencias</h2>
+      <p class="section-lead">Todo el merito de las configuraciones visuales y shells corresponde a sus creadores originales. Consulta siempre cada repositorio para ver sus terminos completos (algunos proyectos requieren avisos adicionales como <code>NOTICE</code> o no tienen licencia declarada).</p>
+      <div class="table-wrap"><table><thead><tr><th>Proyecto</th><th>Autor / Creditos</th><th>Repositorio</th><th>Licencia</th></tr></thead><tbody>
+<tr><td><strong>dotfiles-xfce</strong> <span class="muted">(ISO)</span></td><td>Rajkumar-justcoder</td><td><a href="https://github.com/Rajkumar-justcoder/dotfiles-xfce" target="_blank" rel="noopener">github.com/Rajkumar-justcoder/dotfiles-xfce</a></td><td>MIT</td></tr>
+<tr><td><strong>My-KDE-Dotfiles</strong> <span class="muted">(ISO)</span></td><td>youngcoder45</td><td><a href="https://github.com/youngcoder45/My-KDE-Dotfiles" target="_blank" rel="noopener">github.com/youngcoder45/My-KDE-Dotfiles</a></td><td>Verificar en el repositorio</td></tr>
+<tr><td><strong>Caelestia KDE</strong></td><td>caelestia-kde (ladybug-me, 0xSolanaceae)<br><span class="muted">Port de caelestia-dots/shell (@soramanew)</span></td><td><a href="https://github.com/caelestia-kde/caelestia" target="_blank" rel="noopener">github.com/caelestia-kde/caelestia</a></td><td>GPL-3.0-or-later</td></tr>
+<tr><td><strong>end-4 (illogical-impulse)</strong></td><td>end-4</td><td><a href="https://github.com/end-4/dots-hyprland" target="_blank" rel="noopener">github.com/end-4/dots-hyprland</a> · <a href="https://ii.clsty.link" target="_blank" rel="noopener">Sitio</a></td><td>GPL-3.0</td></tr>
+<tr><td><strong>Serpantinum</strong></td><td>ilyamiro (Illia Miroshnichenko)<br><span class="muted">Usa serpantinum-audio y serpantinum-gamma</span></td><td><a href="https://github.com/ilyamiro/serpantinum" target="_blank" rel="noopener">github.com/ilyamiro/serpantinum</a> · <a href="https://serpantinum.dev" target="_blank" rel="noopener">Sitio</a></td><td>AGPL-3.0-or-later</td></tr>
+<tr><td><strong>KooL&#x27;s Hyprland-Dots (LinuxBeginnings)</strong></td><td>LinuxBeginnings (Dwilliams)<br><span class="muted">Creado originalmente por JaKooLit (repo archivado en marzo de 2026)</span></td><td><a href="https://github.com/LinuxBeginnings/Hyprland-Dots" target="_blank" rel="noopener">github.com/LinuxBeginnings/Hyprland-Dots</a> · <a href="https://github.com/JaKooLit/Hyprland-Dots" target="_blank" rel="noopener">Repo anterior</a> · <a href="https://github.com/LinuxBeginnings" target="_blank" rel="noopener">Sitio</a></td><td>GPL-3.0</td></tr>
+<tr><td><strong>Dux Modular Shell (DMS)</strong></td><td>duxlabs-dev (Avenge Media LLC)<br><span class="muted">Quickshell + Go (dux-qt-runtime, dgop, dsearch)</span></td><td><a href="https://github.com/duxlabs-dev/dux-shell" target="_blank" rel="noopener">github.com/duxlabs-dev/dux-shell</a> · <a href="https://duxlabs.dev" target="_blank" rel="noopener">Sitio</a></td><td>MIT</td></tr>
+<tr><td><strong>ML4W LightCrimson</strong></td><td>yurihikari<br><span class="muted">Construido sobre ML4W (mylinuxforwork/dotfiles) y Quickshell</span></td><td><a href="https://github.com/yurihikari/ml4w-lightcrimson-dotfiles" target="_blank" rel="noopener">github.com/yurihikari/ml4w-lightcrimson-dotfiles</a></td><td>GPL-3.0</td></tr>
+<tr><td><strong>iNiR</strong></td><td>snowarch<br><span class="muted">Inspirado en end-4/dots-hyprland; usa qs-rs, inir-hub, inir-accel, inir-cli, inir-files</span></td><td><a href="https://github.com/snowarch/iNiR" target="_blank" rel="noopener">github.com/snowarch/iNiR</a> · <a href="https://inir.space" target="_blank" rel="noopener">Sitio</a></td><td>GPL-3.0 (+ NOTICE)</td></tr>
+<tr><td><strong>gh0stzk dotfiles</strong></td><td>gh0stzk</td><td><a href="https://github.com/gh0stzk/dotfiles" target="_blank" rel="noopener">github.com/gh0stzk/dotfiles</a> · <a href="https://github.com/gh0stzk/dotfiles/wiki" target="_blank" rel="noopener">Sitio</a></td><td>GPL-3.0</td></tr>
+<tr><td><strong>CyberArch-Shell</strong></td><td>ARCANGEL0<br><span class="muted">Construido con AGS v3/Astal, Quickshell, cool-retro-term, Rio, hyprbars</span></td><td><a href="https://github.com/ARCANGEL0/CyberArch-Shell" target="_blank" rel="noopener">github.com/ARCANGEL0/CyberArch-Shell</a></td><td><span class="pill pill-warn">Sin especificar</span></td></tr>
+<tr><td><strong>Ryoku (Amaterasu)</strong></td><td>Ryoku-dev (@neur0map)<br><span class="muted">Basado parcialmente en iNiR (Shape / Shima)</span></td><td><a href="https://github.com/ryoku-dev/ryoku" target="_blank" rel="noopener">github.com/ryoku-dev/ryoku</a> · <a href="https://ryoku.dev" target="_blank" rel="noopener">Sitio</a></td><td>GPL-3.0</td></tr>
+      </tbody></table></div>
+    </section>
+    <section id="contenido">
+      <h2>Base del sistema y paquetes incluidos</h2>
+      <div class="grid-2">
+        <div class="card"><h3>Base del sistema</h3><ul><li>Arch Linux construida con <code>archiso</code></li><li>Kernels <code>linux-zen</code> y <code>linux-lts</code></li><li>Instalador grafico <strong>Calamares</strong> (<code>3.4.2-2</code>)</li><li><strong>Limine</strong> + <strong>Snapper</strong> (<code>1.33.3-1</code>)</li><li>AUR helper <code>yay</code> (<code>13.1.1-1</code>)</li><li>Inicio de sesion con <strong>SDDM (Qt6)</strong></li></ul></div>
+        <div class="card"><h3>Scripts y presets propios</h3><ul><li><code>rakxol-postinstall</code>: aplica preset KDE/XFCE, permisos y SDDM (<code>QtVersion=6</code>, <code>0411.jpg</code>)</li><li><code>rakxol-xfce-wallpaper</code>: detecta monitores via <code>xrandr</code> y DRM</li><li><code>pkg-rakxol-welcome</code>: app PyQt6, <code>dotfiles.json</code> y <code>PKGBUILD</code></li></ul></div>
+      </div>
+      <div class="card" style="margin-top:16px;"><h3>Herramientas, utilidades y tipografias</h3><div class="tags"><span class="tag">firefox-i18n-es-mx</span><span class="tag">pavucontrol</span><span class="tag">gvfs</span><span class="tag">polkit-gnome</span><span class="tag">xorg-xrandr</span><span class="tag">python-pyqt6</span><span class="tag">qt6-svg</span><span class="tag">qt6-imageformats</span><span class="tag">papirus-icon-theme</span><span class="tag">breeze-gtk</span><span class="tag">Adwaita</span><span class="tag">kitty</span><span class="tag">starship</span><span class="tag">neovim</span><span class="tag">fastfetch</span><span class="tag">btop</span><span class="tag">cava</span><span class="tag">polybar</span><span class="tag">dunst</span><span class="tag">mpd / mpc / ncmpcpp</span><span class="tag">otf-font-awesome</span><span class="tag">ttf-jetbrains-mono</span><span class="tag">ttf-iosevka-nerd</span><span class="tag">ttf-material-icons</span><span class="tag">ttf-material-symbols-variable</span></div></div>
+    </section>
     <section id="capturas">
       <h2>Capturas de pantalla</h2>
-      <p style="color: var(--muted); margin-bottom: 16px;">Pendientes de subir a <code>docs/screenshots/</code> al concluir las pruebas en VM y equipo real.</p>
-      <div class="grid">
-        <div class="shot">Inicio de sesion SDDM<br><code>screenshots/sddm.png</code></div>
-        <div class="shot">Escritorio XFCE<br><code>screenshots/xfce.png</code></div>
-        <div class="shot">Escritorio KDE Plasma<br><code>screenshots/kde.png</code></div>
-        <div class="shot">App rakxol-welcome<br><code>screenshots/welcome.png</code></div>
-      </div>
+      <p class="section-lead">Pendientes de subir a <code>docs/screenshots/</code> al concluir las pruebas en VM y equipo real.</p>
+      <div class="grid"><div class="shot">Inicio de sesion SDDM<br><code>screenshots/sddm.png</code></div><div class="shot">Escritorio XFCE<br><code>screenshots/xfce.png</code></div><div class="shot">Escritorio KDE Plasma<br><code>screenshots/kde.png</code></div><div class="shot">App rakxol-welcome<br><code>screenshots/welcome.png</code></div></div>
     </section>
-
-    <section id="compilar">
+    <section id="compilar" style="border-bottom:none;">
       <h2>Compilar la ISO</h2>
-      <p style="color: var(--muted);">Con los paquetes de <code>[rakxol-local]</code> (<code>calamares</code>, <code>yay</code> y <code>limine-snapper-sync</code>) preparados en <code>~/iso-build/local-repo/</code>:</p>
+      <p class="section-lead">Con los paquetes de <code>[rakxol-local]</code> (<code>calamares</code>, <code>yay</code> y <code>limine-snapper-sync</code>) preparados en <code>~/iso-build/local-repo/</code>:</p>
       <pre><code>sudo rm -rf ~/iso-build/work
 and sudo mkarchiso -v -w ~/iso-build/work -o ~/iso-build/out ~/iso-build/rakxol-iso</code></pre>
     </section>
-
-    <section id="creditos" style="border-bottom: none;">
-      <h2>Creditos</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>XFCE</h3>
-          <p><a href="https://github.com/Rajkumar-justcoder/dotfiles-xfce">dotfiles-xfce</a> por Rajkumar-justcoder (licencia MIT).</p>
-        </div>
-        <div class="card">
-          <h3>KDE Plasma</h3>
-          <p><a href="https://github.com/youngcoder45/My-KDE-Dotfiles">My-KDE-Dotfiles</a> por youngcoder45.</p>
-        </div>
-      </div>
-    </section>
   </main>
-
-  <footer>
-    <div class="container">Rakxol OS · Proyecto en fase Alpha · <a href="https://www.youtube.com/@rakxol">YouTube @rakxol</a></div>
-  </footer>
+  <footer><div class="container">Rakxol OS · Proyecto en fase Alpha · <a href="https://github.com/Rakxol/rakxol-os">GitHub</a> · <a href="https://www.youtube.com/@rakxol">YouTube @rakxol</a></div></footer>
 </body>
 </html>
